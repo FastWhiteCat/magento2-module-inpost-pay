@@ -9,7 +9,7 @@ namespace InPost\InPostPay\Api\Widget\Basket;
 interface GetPayDataInterface
 {
     /**
-     * @param string $cartId
+     * @param int $cartId
      * @param string $bindingPlace
      * @param string $browser
      * @param string|null $prefix
@@ -17,7 +17,7 @@ interface GetPayDataInterface
      * @return array
      */
     public function execute(
-        string $cartId,
+        int $cartId,
         string $bindingPlace,
         string $browser,
         ?string $prefix = null,
