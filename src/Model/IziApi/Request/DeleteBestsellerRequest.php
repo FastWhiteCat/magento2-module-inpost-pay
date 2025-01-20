@@ -54,7 +54,7 @@ class DeleteBestsellerRequest extends Request implements RequestInterface
 
     public function getApiUrl(): string
     {
-        return $this->iziApiConfigProvider->getIziApiUrl();
+        return $this->iziApiConfigProvider->getIziApiUrl($this->storeId);
     }
 
     public function getBearerToken(): ?string
