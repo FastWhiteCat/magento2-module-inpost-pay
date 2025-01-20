@@ -20,6 +20,8 @@ class DeleteBestsellerRequest extends Request implements RequestInterface
 
     protected ?string $contentType = 'application/json';
 
+    private ?int $storeId = null;
+
     /**
      * @param IziApiConfigProvider $iziApiConfigProvider
      * @param TokenGenerator $tokenGenerator
@@ -52,13 +54,18 @@ class DeleteBestsellerRequest extends Request implements RequestInterface
 
     public function getApiUrl(): string
     {
-        return $this->iziApiConfigProvider->getIziApiUrl();
+        return $this->iziApiConfigProvider->getIziApiUrl($this->storeId);
     }
 
     public function getBearerToken(): ?string
     {
         $this->tokenGenerator->cleanTokenCache();
 
-        return $this->tokenGenerator->generate()->getAccessToken();
+        return $this->tokenGenerator->generate(true, $this->storeId)->getAccessToken();
+    }
+
+    public function setStoreId(int $storeId): void
+    {
+        $this->storeId = $storeId;
     }
 }
